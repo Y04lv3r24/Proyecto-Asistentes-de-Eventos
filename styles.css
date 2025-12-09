@@ -1,0 +1,460 @@
+/* ========================================================================= */
+/* 1. CONFIGURACIÓN GLOBAL Y RESETEO */
+/* ========================================================================= */
+
+:root {
+    /* Paleta de Colores de Lujo */
+    --color-primary: #5A7F8E;       /* Azul Grisáceo Profundo (Header, Botones principales) */
+    --color-secondary: #D4AF37;     /* Tono Dorado Suave (Acentos, Éxito) */
+    --color-background: #F4F6F8;    /* Fondo Blanco Roto/Gris Suave */
+    --color-surface: #FFFFFF;       /* Superficie principal (Tarjetas) */
+    --color-text: #333333;          /* Texto Oscuro para Contraste */
+    --color-text-light: #777777;    /* Texto Secundario/Labels */
+    --color-error: #B00020;         /* Rojo Suave para errores */
+
+    /* Colores de Estado Adaptados */
+    --color-stat-total: #5A7F8E;    /* Azul-Gris */
+    --color-stat-success: #2E8B57;  /* Verde Marino (Asistentes) */
+    --color-stat-warning: #DAA520;  /* Dorado Oscuro (Confirmados) */
+    --color-stat-danger: #B00020;   /* Rojo (Ausentismo) */
+    
+    /* Tipografía */
+    --font-family-base: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --border-radius: 8px;
+    --box-shadow-elevation: 0 4px 12px rgba(0, 0, 0, 0.05); /* Sombra elegante */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+#app-container {
+    width: 100%;
+    max-width: 900px; /* Ancho máximo para el diseño de lujo */
+}
+
+/* ========================================================================= */
+/* 2. ENCABEZADO Y TÍTULOS */
+/* ========================================================================= */
+
+header {
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    padding: 20px 0;
+    margin-bottom: 25px;
+    text-align: center;
+    border-bottom: 3px solid var(--color-primary); /* Línea de acento */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+header h2 {
+    font-size: 1.8rem;
+    font-weight: 300; /* Tipografía ligera para elegancia */
+    letter-spacing: 2px;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 20px;
+    color: var(--color-primary);
+    border-left: 4px solid var(--color-secondary);
+    padding-left: 10px;
+}
+
+/* ========================================================================= */
+/* 3. ESTADÍSTICAS Y TARJETAS (CARDS) */
+/* ========================================================================= */
+
+.stats-card, .formulario-card {
+    background-color: var(--color-surface);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-elevation);
+    margin-bottom: 20px;
+}
+
+.stats-card {
+    border: 1px solid #E0E0E0; /* Borde fino para un look limpio */
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 1rem;
+}
+
+.stat-divider {
+    height: 1px;
+    background-color: #EBEBEB;
+    margin: 10px 0;
+}
+
+/* Colores de Estado del Reporte */
+.txt-blue { color: var(--color-stat-total); font-weight: 600; }
+.txt-green { color: var(--color-stat-success); font-weight: 600; }
+.txt-yellow { color: var(--color-stat-warning); font-weight: 600; }
+.txt-red { color: var(--color-stat-danger); font-weight: 600; }
+
+
+/* ========================================================================= */
+/* 4. BOTONES Y ACCIONES */
+/* ========================================================================= */
+
+.action-bar, .form-actions, .modal-buttons-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn-app {
+    padding: 12px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    flex: 1 1 auto;
+    min-width: 150px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.btn-app:active {
+    transform: scale(0.98);
+}
+
+/* Estilos de Botones de Lujo */
+.btn-add {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    box-shadow: 0 2px 5px rgba(90, 127, 142, 0.4);
+}
+.btn-add:hover {
+    background-color: #4A6973; /* Tono más oscuro al pasar el mouse */
+}
+
+.btn-search {
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+}
+.btn-search:hover {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.btn-red {
+    background-color: var(--color-error);
+    color: var(--color-surface);
+}
+.btn-red:hover {
+    background-color: #8C0018;
+}
+
+.btn-grey {
+    background-color: #E0E0E0;
+    color: var(--color-text);
+}
+
+.btn-info {
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    box-shadow: 0 2px 5px rgba(212, 175, 55, 0.4);
+}
+.btn-info:hover {
+    background-color: #C49B2B; /* Tono más oscuro del dorado */
+    color: white;
+}
+
+/* ========================================================================= */
+/* 5. FORMULARIOS Y ENTRADAS */
+/* ========================================================================= */
+
+.formulario-card .form-title {
+    font-size: 1.6rem;
+    font-weight: 300;
+    margin-bottom: 25px;
+    color: var(--color-primary);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #CCCCCC;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(90, 127, 142, 0.2);
+    outline: none;
+}
+
+.row {
+    display: flex;
+    gap: 15px;
+}
+
+.row .half {
+    flex: 1;
+}
+
+/* ========================================================================= */
+/* 6. TABLAS (LISTADO DE PARTICIPANTES) */
+/* ========================================================================= */
+
+#evento_divTabla table {
+    width: 100%;
+    border-collapse: separate; /* Separación para estilo moderno */
+    border-spacing: 0 8px;    /* Espacio entre filas */
+    font-size: 0.95rem;
+}
+
+#evento_divTabla th {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font-weight: 600;
+    padding: 12px 15px;
+    text-align: left;
+    position: sticky;
+    top: 0;
+}
+
+#evento_divTabla td {
+    background-color: var(--color-surface);
+    padding: 15px;
+    border-bottom: 1px solid #F0F0F0;
+}
+
+#evento_divTabla tr {
+    transition: transform 0.15s, box-shadow 0.2s;
+    border-radius: var(--border-radius);
+}
+
+#evento_divTabla tr:hover {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Ajustes de Bordes para la Fila */
+#evento_divTabla tr:first-child th:first-child { border-top-left-radius: var(--border-radius); }
+#evento_divTabla tr:first-child th:last-child { border-top-right-radius: var(--border-radius); }
+/* Estos selectores se vuelven irrelevantes si la tabla no tiene borde collapse */
+/* #evento_divTabla tr:last-child td:first-child { border-bottom-left-radius: var(--border-radius); } */
+/* #evento_divTabla tr:last-child td:last-child { border-bottom-right-radius: var(--border-radius); } */
+
+
+/* Estilo de la celda de acciones */
+.td-actions {
+    display: block;
+    gap: 8px;
+    justify-content: center;
+}
+
+.btn-action {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    transition: color 0.2s;
+}
+
+.btn-action:hover {
+    color: var(--color-primary);
+}
+
+/* Estilos para los botones de acción en la tabla */
+#evento_divTabla button {
+    padding: 8px 12px;
+    margin: 0 4px;
+    border: 1px solid #CCCCCC;
+    background-color: var(--color-surface);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#evento_divTabla button:hover {
+    background-color: #F0F0F0;
+    color: var(--color-primary);
+}
+
+#evento_divTabla button:first-of-type {
+    border-color: var(--color-stat-success);
+    color: var(--color-stat-success);
+}
+
+#evento_divTabla button:last-of-type {
+    border-color: var(--color-stat-danger);
+    color: var(--color-stat-danger);
+}
+
+/* ========================================================================= */
+/* 7. MODALES Y OVERLAYS */
+/* ========================================================================= */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-confirm-box {
+    background-color: var(--color-surface);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-elevation);
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+}
+
+.modal-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.modal-confirm-box h3 {
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.modal-confirm-box p {
+    color: var(--color-text-light);
+    margin-bottom: 20px;
+}
+
+.modal-buttons-row {
+    justify-content: flex-end;
+}
+
+.radio-list label {
+    margin-bottom: 8px;
+    font-weight: 400;
+    font-size: 1rem;
+    color: var(--color-text);
+}
+
+/* ========================================================================= */
+/* 8. MEDIA QUERIES (RESPONSIVIDAD) */
+/* ========================================================================= */
+
+/* Adaptación para Dispositivos Móviles (ancho máximo de 600px) */
+@media (max-width: 600px) {
+    
+    body {
+        padding: 10px;
+    }
+
+    header h2 {
+        font-size: 1.4rem;
+        letter-spacing: 1.5px;
+    }
+
+    .stats-card, .formulario-card {
+        padding: 15px;
+    }
+
+    .action-bar, .form-actions, .modal-buttons-row {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .btn-app {
+        flex: 1 1 100%;
+        padding: 12px;
+        min-width: unset;
+    }
+
+    .row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .row .half {
+        width: 100%;
+    }
+
+    /* Tablas: Forzamos la pila de celdas para que el contenido sea legible */
+    #evento_divTabla thead {
+        display: none; /* Oculta el encabezado en móviles */
+    }
+
+    #evento_divTabla tr {
+        display: block;
+        margin-bottom: 10px;
+        border: 1px solid #E0E0E0;
+    }
+
+    #evento_divTabla td {
+        display: block;
+        text-align: right;
+        padding: 10px 15px;
+        position: relative;
+    }
+    
+    /* Etiqueta la celda con el contenido del encabezado para accesibilidad */
+    #evento_divTabla td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        width: 50%;
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: 700;
+        color: var(--color-text-light);
+    }
+    
+    /* En el caso de las acciones, no se aplica el pseudo-elemento */
+    #evento_divTabla td.td-actions::before {
+        content: none;
+    }
+}

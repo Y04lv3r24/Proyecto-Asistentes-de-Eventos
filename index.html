@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Evento y Participantes</title>
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    
+    <script type="module" src="./dist/index.js"></script>
+</head>
+<body>
+
+    <div id="app-container">
+        
+        <header>
+            <h2>GESTIÓN DE EVENTO Y PARTICIPANTES</h2>
+        </header>
+
+        <div id="evento"> 
+            
+            <div class="stats-card">
+                <h3 class="section-title">📊 Resumen del Evento</h3>
+                
+                <div class="stat-row">
+                    <span>Total de Registros:</span>
+                    <span id="lblResumen_Total" class="txt-blue">0</span>
+                </div>
+                <div class="stat-divider"></div>
+
+                <div class="stat-row">
+                    <span>Asistentes Reales:</span>
+                    <span id="lblResumen_Asistentes" class="txt-green">0.00%</span>
+                </div>
+                <div class="stat-row">
+                    <span>Confirmados (Pendientes):</span>
+                    <span id="lblResumen_Confirmados" class="txt-yellow">0.00%</span>
+                </div>
+                <div class="stat-row">
+                    <span>Ausentismo / Invitados:</span>
+                    <span id="lblResumen_Ausentismo" class="txt-red">0.00%</span>
+                </div>
+            </div>
+
+            <div class="action-bar">
+                
+                <button id="evento_btBuscar" class="btn-app btn-search">
+                    <i class="fa fa-search"></i> BUSCAR PARTICIPANTE 
+                </button>
+                
+                <button id="evento_btQuitarFiltro" class="btn-app btn-grey" style="display:none;">
+                    <i class="fa fa-times"></i> QUITAR FILTRO
+                </button>
+                
+                <button id="evento_btVerReporte" class="btn-app btn-info">
+                    <i class="fa fa-bar-chart"></i> VER REPORTE
+                </button>
+                
+                <button id="evento_btAgregar" class="btn-app btn-add">
+                    <i class="fa fa-plus"></i> AGREGAR PARTICIPANTE
+                </button>
+            </div>
+
+            <div id="evento_divTabla" class="stats-card">
+                <h3 class="section-title">👥 Lista de Participantes</h3>
+            </div>
+            
+        </div>
+        
+        <div id="vParticipante" style="display: none;">
+            
+            <div class="formulario-card">
+                <h3 id="lblTituloFicha" class="form-title">Registrar Nuevo Participante</h3>
+                
+                <div>
+                    <form onsubmit="return false;">
+                        <div class="form-group">
+                            <label>Nombre Completo</label>
+                            <input type="text" id="inNombre" required>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="half form-group">
+                                <label>Teléfono</label>
+                                <input type="tel" id="inTelefono">
+                            </div>
+                            <div class="half form-group">
+                                <label>Correo Electrónico (ID Único)</label>
+                                <input type="email" id="inCorreo" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="half form-group">
+                                <label>Tipo de Participante</label>
+                                <select id="slTipo"></select>
+                            </div>
+                            <div class="half form-group">
+                                <label>Estado de Participación</label>
+                                <select id="slEstado"></select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Observaciones</label>
+                            <input type="text" id="inObservaciones">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button id="btCancelar" type="button" class="btn-app btn-grey">Cancelar</button>
+                            <button id="btAceptar" type="submit" class="btn-app btn-add">Aceptar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div id="secConsultar" class="formulario-card" style="display: none;">
+                <h3 class="form-title">Información del Participante</h3>
+                
+                <div class="stat-row"><strong>Nombre:</strong><span id="lblC_Nombre"></span></div>
+                <div class="stat-divider"></div>
+                <div class="stat-row"><strong>Correo:</strong><span id="lblC_Correo"></span></div>
+                <div class="stat-row"><strong>Teléfono:</strong><span id="lblC_Telefono"></span></div>
+                <div class="stat-row"><strong>Tipo:</strong><span id="lblC_Tipo"></span></div>
+                <div class="stat-row"><strong>Estado:</strong><span id="lblC_Estado"></span></div>
+                <div class="stat-divider"></div>
+                <div class="stat-row"><strong>Observaciones:</strong><span id="lblC_Observaciones"></span></div>
+
+                <div class="form-actions">
+                    <button id="btVolver" type="button" class="btn-app btn-grey">Volver</button>
+                    <button id="btEditar" type="button" class="btn-app btn-search">Editar</button>
+                </div>
+            </div>
+
+        </div>
+        
+        <div id="vReporte" style="display: none;">
+            <div class="stats-card">
+                <h3 class="section-title">📊 Reporte Detallado del Evento</h3>
+                
+                <div class="row">
+                    <div class="half">
+                        <div class="stat-row">
+                            <span>Total de Registros:</span>
+                            <span id="lblR_Total" class="txt-blue">0</span> 
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-row">
+                            <span>Asistentes Reales:</span>
+                            <span id="lblR_AsistentesReales" class="txt-green">0.00%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Confirmados (Pendientes):</span>
+                            <span id="lblR_Confirmados" class="txt-yellow">0.00%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Ausentismo / Invitados:</span>
+                            <span id="lblR_Ausentismo" class="txt-red">0.00%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-divider"></div>
+                
+                <div id="ulR_AsistentesReales" style="margin-bottom: 20px;">
+                    <h4 style="margin-top: 10px;">Asistentes Reales Registrados:</h4>
+                    <ul>
+                        <li>La lista se cargará aquí.</li>
+                    </ul>
+                </div>
+
+                <div class="stat-divider"></div>
+                
+                <div id="divR_Distribucion" style="margin-bottom: 20px;">
+                     </div>
+
+                <div class="stat-divider"></div>
+
+                <div id="divR_ConteoTipos" style="margin-bottom: 20px;">
+                    </div>
+
+                <div class="form-actions">
+                    <button id="btR_Volver" type="button" class="btn-app btn-grey">Volver a Principal</button>
+                </div>
+            </div>
+        </div>
+        <div id="modalBuscar" class="modal-overlay" style="display: none;">
+            <div class="modal-confirm-box">
+                <h3 style="margin-bottom: 25px;">Buscar y Filtrar Participantes</h3>
+                
+                <form onsubmit="return false;">
+                    <div class="form-group">
+                        <label>Buscar en el campo seleccionado:</label>
+                        <input type="text" id="inBuscarValor" placeholder="Ingrese nombre, correo o teléfono...">
+                    </div>
+
+                    <div class="form-group radio-list">
+                        <label style="margin-top: 15px;">Campo de Filtro:</label>
+                        <div class="row" style="gap: 20px;">
+                            <label><input type="radio" name="filtro" value="nombre" checked> Nombre</label>
+                            <label><input type="radio" name="filtro" value="correo"> Correo</label>
+                            <label><input type="radio" name="filtro" value="telefono"> Teléfono</label>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-buttons-row">
+                        <button id="btBuscarCancelar" type="button" class="btn-app btn-grey">Cancelar</button>
+                        <button id="btBuscarAceptar" type="submit" class="btn-app btn-search">Buscar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+    </div>
+
+</body>
+</html>
